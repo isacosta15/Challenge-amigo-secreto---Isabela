@@ -1,0 +1,261 @@
+:root {
+    --color-primary: #4B69FD;
+    --color-secondary: #FFF9EB;
+    --color-tertiary: #C4C4C4;
+    --color-button: #fe652b;
+    --color-button-hover: #e55720;
+    --color-text: #444444;
+    --color-white: #FFFFFF;
+}
+
+/* ===== Estilos Globais ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4B69FD, #6B85FF);
+    padding: 10px;
+}
+
+.main-content {
+    background-color: var(--color-secondary);
+    border-radius: 32px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    max-width: 700px;
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Header / Banner ===== */
+.header-banner {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    font-family: "Merriweather", serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--color-primary);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.header-banner img {
+    max-width: 150px;
+    margin-top: 15px;
+}
+
+/* ===== Seção de Entrada ===== */
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.input-name {
+    flex: 1 1 200px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 50px 0 0 50px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.button-add {
+    flex: 1 1 100px;
+    background-color: var(--color-button);
+    color: var(--color-white);
+    font-weight: bold;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    cursor: pointer;
+    padding: 12px 25px;
+    transition: 0.3s;
+}
+
+.button-add:hover {
+    background-color: var(--color-button-hover);
+    transform: scale(1.05);
+}
+
+/* ===== Botões Sortear ===== */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.button-draw {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-button);
+    color: var(--color-white);
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-draw img {
+    margin-right: 12px;
+}
+
+.button-draw:hover {
+    background-color: var(--color-button-hover);
+    transform: scale(1.05);
+}
+
+/* ===== Listas ===== */
+ul {
+    list-style: none;
+    width: 100%;
+    max-width: 600px;
+}
+
+.name-list li, .result-list li {
+    background-color: #FFF;
+    margin-bottom: 10px;
+    padding: 12px 20px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.remove-btn {
+    background: #FF4C4C;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: #CC0000;
+    transform: scale(1.1);
+}
+
+.result-list {
+    margin-top: 15px;
+    color: #05DF05;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ===== QR Codes ===== */
+.qr-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.qr-item {
+    text-align: center;
+}
+
+.qr-item div {
+    padding: 10px;
+    border: 2px solid var(--color-primary);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    background-color: white;
+    transition: transform 0.2s;
+}
+
+.qr-item div:hover {
+    transform: scale(1.05);
+}
+
+.qr-item p {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* ===== Contador ===== */
+#contador {
+    font-weight: bold;
+    color: var(--color-primary);
+    font-size: 20px;
+}
+
+/* ===== Animação ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+    .input-wrapper {
+        gap: 8px;
+    }
+    .button-draw {
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .input-wrapper {
+        flex-direction: column;
+    }
+    .input-name, .button-add {
+        width: 100%;
+        border-radius: 50px;
+    }
+    .button-container {
+        width: 100%;
+    }
+    .main-title {
+        font-size: 36px;
+    }
+    .section-title {
+        font-size: 24px;
+    }
+    ul {
+        font-size: 16px;
+    }
+    .qr-item div {
+        width: 80px;
+        height: 80px;
+    }
+}
